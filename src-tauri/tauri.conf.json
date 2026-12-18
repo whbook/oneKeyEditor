@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "一键排版",
+  "version": "1.0.0",
+  "identifier": "app.onekeyeditor.desktop",
+  "build": {
+    "frontendDist": "../web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "一键排版 - oneKeyEditor",
+        "width": 1180,
+        "height": 820,
+        "minWidth": 760,
+        "minHeight": 520,
+        "center": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "publisher": "陕西龙脉云信息科技有限公司",
+    "copyright": "Copyright © 2026 陕西龙脉云信息科技有限公司",
+    "shortDescription": "把杂乱文章一键整理成干净段落的桌面工具",
+    "longDescription": "一键排版（oneKeyEditor）跨平台桌面重制版：将带颜色、加粗、链接、表格等样式的杂乱文章一键整理为由 P 标签排版的干净文章，支持所见即所得、HTML 源码与预览三种模式。",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

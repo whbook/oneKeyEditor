@@ -1,0 +1,16 @@
+{
+  "name": "onekeyeditor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "一键排版（oneKeyEditor）跨平台桌面版：Tauri 2 + Rust + 原生前端",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:debug": "tauri build --debug --no-bundle",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "icon": "tauri icon app-icon.png"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

@@ -1,0 +1,28 @@
+[package]
+name = "onekeyeditor"
+version = "1.0.0"
+description = "一键排版：把杂乱文章整理成干净段落的跨平台桌面工具"
+authors = ["oneKeyEditor contributors"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "onekeyeditor_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 跨平台系统剪贴板：支持 HTML 富文本与纯文本，避免依赖 WebView 的剪贴板权限弹窗
+clipboard-rs = { version = "0.3.6", default-features = false, features = ["wayland"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一键排版 - oneKeyEditor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">排</span>
+        <div class="brand-text">
+          <strong>一键排版</strong>
+          <span>oneKeyEditor</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="header-btn" id="btn-open" title="打开本地 HTML 文件 (Ctrl+O)">打开</button>
+        <button type="button" class="header-btn" id="btn-save" title="把当前文章保存为独立的 HTML 文件 (Ctrl+S)">保存 HTML</button>
+        <button type="button" class="header-btn" id="btn-sample" title="载入内置示例文章">载入示例</button>
+        <button type="button" class="header-btn" id="btn-clear" title="清空编辑区">清空</button>
+        <button type="button" class="header-btn" id="btn-about" title="关于本软件">关于</button>
+      </div>
+    </header>
+
+    <div id="toolbar" class="toolbar" role="toolbar" aria-label="格式工具栏">
+      <div class="tb-group">
+        <button type="button" class="tb-btn" data-cmd="undo" title="撤销 (Ctrl+Z)" aria-label="撤销">
+          <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-cmd="redo" title="重做 (Ctrl+Y)" aria-label="重做">
+          <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+        </button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <div class="tb-group">
+        <select id="sel-block" class="tb-select select-block" title="段落格式" aria-label="段落格式">
+          <option value="">段落格式</option>
+          <option value="p">正文</option>
+          <option value="h1">标题 1</option>
+          <option value="h2">标题 2</option>
+          <option value="h3">标题 3</option>
+          <option value="h4">标题 4</option>
+          <option value="h5">标题 5</option>
+          <option value="h6">标题 6</option>
+        </select>
+        <select id="sel-font" class="tb-select select-font" title="字体" aria-label="字体">
+          <option value="">字体</option>
+          <option value="SimSun">宋体</option>
+          <option value="SimHei">黑体</option>
+          <option value="KaiTi">楷体</option>
+          <option value="FangSong">仿宋</option>
+          <option value="Microsoft YaHei">微软雅黑</option>
+          <option value="PingFang SC">苹方</option>
+          <option value="Noto Serif CJK SC">思源宋体</option>
+          <option value="Arial">Arial</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Times New Roman">Times New Roman</option>
+        </select>
+        <select id="sel-size" class="tb-select select-size" title="字号（1 最小，7 最大）" aria-label="字号">
+          <option value="">字号</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+        </select>
+        <select id="sel-format" class="tb-select select-format" title="文字格式" aria-label="文字格式">
+          <option value="">格式</option>
+          <option value="sup">上标</option>
+          <option value="sub">下标</option>
+          <option value="del">删除线</option>
+          <option value="big">增大</option>
+          <option value="small">减小</option>
+        </select>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <div class="tb-group">
+        <button type="button" class="tb-btn tb-color" id="btn-forecolor" title="文字颜色" aria-label="文字颜色" aria-haspopup="true">
+          <span class="color-a">A</span>
+          <span class="color-bar" id="fore-color-bar"></span>
+        </button>
+        <button type="button" class="tb-btn tb-color" id="btn-hilite" title="背景颜色" aria-label="背景颜色" aria-haspopup="true">
+          <span class="color-a bg">A</span>
+          <span class="color-bar" id="hilite-color-bar"></span>
+        </button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <div class="tb-group">
+        <button type="button" class="tb-btn glyph-btn" data-cmd="bold" title="粗体 (Ctrl+B)" aria-label="粗体"><b>B</b></button>
+        <button type="button" class="tb-btn glyph-btn" data-cmd="italic" title="斜体 (Ctrl+I)" aria-label="斜体"><i>I</i></button>
+        <button type="button" class="tb-btn glyph-btn" data-cmd="underline" title="下划线 (Ctrl+U)" aria-label="下划线"><u>U</u></button>
+        <button type="button" class="tb-btn" data-cmd="removeFormat" title="清除格式" aria-label="清除格式">
+          <svg viewBox="0 0 24 24"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l6.6 6.6a1 1 0 0 1 0 1.4L13 21"/><path d="M18 12 10 4"/><path d="M7 21h13"/></svg>
+        </button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <div class="tb-group">
+        <button type="button" class="tb-btn" data-cmd="justifyLeft" title="左对齐" aria-label="左对齐">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-cmd="justifyCenter" title="居中对齐" aria-label="居中对齐">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M4 18h16"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-cmd="justifyRight" title="右对齐" aria-label="右对齐">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M4 18h16"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-cmd="justifyFull" title="两端对齐" aria-label="两端对齐">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <div class="tb-group">
+        <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="数字编号列表" aria-label="数字编号列表">
+          <svg viewBox="0 0 24 24">
+            <path d="M10 6h10M10 12h10M10 18h10"/>
+            <text x="3" y="8.2" font-size="6.4" font-family="Arial, sans-serif" font-weight="700" fill="currentColor" stroke="none">1</text>
+            <text x="3" y="14.2" font-size="6.4" font-family="Arial, sans-serif" font-weight="700" fill="currentColor" stroke="none">2</text>
+            <text x="3" y="20.2" font-size="6.4" font-family="Arial, sans-serif" font-weight="700" fill="currentColor" stroke="none">3</text>
+          </svg>
+        </button>
+        <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="项目符号列表" aria-label="项目符号列表">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 6h11M9 12h11M9 18h11"/>
+            <circle cx="4.4" cy="6" r="1.25" fill="currentColor" stroke="none"/>
+            <circle cx="4.4" cy="12" r="1.25" fill="currentColor" stroke="none"/>
+            <circle cx="4.4" cy="18" r="1.25" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <div class="tb-group">
+        <button type="button" class="tb-btn" data-action="link" title="创建超链接" aria-label="创建超链接">
+          <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-action="image" title="插入图片" aria-label="插入图片">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-cmd="insertHorizontalRule" title="插入水平线" aria-label="插入水平线">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 6h10M7 18h10" stroke-width="1.2" opacity=".45"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-action="table" title="插入表格" aria-label="插入表格">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>
+        </button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <div class="tb-group">
+        <button type="button" class="tb-btn" data-cmd="cut" title="剪切" aria-label="剪切">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-cmd="copy" title="复制" aria-label="复制">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-action="paste" title="粘贴" aria-label="粘贴">
+          <svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 13h6M9 17h4"/></svg>
+        </button>
+        <button type="button" class="tb-btn" data-action="delete" title="删除所选内容" aria-label="删除">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <div class="tb-group">
+        <button type="button" class="tb-btn tb-text-btn" id="btn-typo" title="查找疑似错别字并标红">文字检错</button>
+        <button type="button" class="tb-btn tb-text-btn" id="btn-jianfan" title="把简体字转换为繁体字（再次点击可转回）">简→繁</button>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <div class="paper-wrap">
+        <article id="editor" class="paper" contenteditable="true" spellcheck="false" aria-label="文章编辑区" data-placeholder="在此输入或粘贴文章内容，也可以按 Ctrl+V 直接粘贴富文本……"></article>
+        <textarea id="source" class="paper source" spellcheck="false" hidden aria-label="HTML 源码"></textarea>
+      </div>
+    </main>
+
+    <footer class="actionbar">
+      <div class="mode-switch" role="tablist" aria-label="编辑模式">
+        <button type="button" class="mode-btn active" data-mode="design" role="tab" aria-selected="true">设计</button>
+        <button type="button" class="mode-btn" data-mode="html" role="tab" aria-selected="false">HTML</button>
+        <button type="button" class="mode-btn" data-mode="preview" role="tab" aria-selected="false">预览</button>
+      </div>
+      <div class="format-options">
+        <label class="opt"><input type="checkbox" id="opt-keep-tables" checked> 保留表格</label>
+        <label class="opt"><input type="checkbox" id="opt-image-border" checked> 图片加边框</label>
+        <label class="opt"><input type="checkbox" id="opt-paragraph-indent"> 段前加两个全角空格</label>
+      </div>
+      <div class="primary-actions">
+        <button type="button" class="btn" id="btn-paste-in" title="清空编辑区并从剪贴板粘贴文章">粘贴进来</button>
+        <button type="button" class="btn btn-primary" id="btn-quick-format" title="快速格式化 (Ctrl+Shift+F)">快速格式化</button>
+        <button type="button" class="btn" id="btn-copy-out" title="将当前排版结果复制到剪贴板">拷贝出去</button>
+      </div>
+    </footer>
+
+    <div class="statusbar">
+      <span id="status-mode">设计模式（所见即所得）</span>
+      <span id="status-stats">字数 0 · 段落 0</span>
+      <span class="status-spacer"></span>
+      <span class="status-company">陕西龙脉云信息科技有限公司</span>
+      <a class="status-contact" href="tel:400-8580933" title="电话">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>400-8580933</span>
+      </a>
+      <a class="status-contact" href="mailto:system@longmaiyun.cn" title="邮箱">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span>system@longmaiyun.cn</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="color-panel" class="color-panel" hidden>
+    <div class="color-grid" id="color-grid"></div>
+    <div class="color-custom">
+      <span id="color-panel-title">文字颜色</span>
+      <label title="自定义颜色">自定义 <input type="color" id="color-custom-input" value="#d92626"></label>
+    </div>
+  </div>
+
+  <div class="modal-layer" id="modal-layer" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button type="button" class="modal-x" data-modal-close aria-label="关闭">×</button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-foot" id="modal-foot"></footer>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="data/typos.js"></script>
+  <script src="data/jianfan.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
